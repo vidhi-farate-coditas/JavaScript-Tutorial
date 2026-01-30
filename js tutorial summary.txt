@@ -1,0 +1,287 @@
+Summery
+
+1.
+Javascript -initially designed to interact with elements of webpage
+Three main parts 1.ECMAScript -core functionality	
+				2.DOM - interface for interacting with the web page 
+				3.BOM-provide browser API for interacting with web browser
+
+Browsers consist of JS Engin which includes a -
+-parser to analyze the code, 
+-a compiler to convert it into machine code, and 
+-an interpreter to run the compiled code.
+
+JS engines :
+Chrom -V8 ,Firefox -SpiderMonkey,safari-JavaScriptCore
+
+Initially js engines were implemented as interpreters 
+Modern js engines are implemented as just-in-time compiler 
+Js code ->bytecode for better performance 
+
+OVERVIEW :
+To define a variable 
+var ,const ,let (const and let were introduced in ES6)
+Function keyword to declare a function 
+Syntax for array : let array=[];
+Altenative of for loop to iterate over array of elements is for…go (ES6)
+
+2.Fundamentsls 
+* Identifiers are names you choose for variables, functions, classes, and so on.
+* A single-line comment - //  text, 
+* block comment - /* and ends with */. 
+
+
+4.control -flow statements 
+-if
+-if…else
+-if..else…if
+-ternary operator - condition ? statement if true : statement if false ;
+-switch -replace multiple if statements when comparing same element with multiple different ones 
+
+-while
+-do…while-at least executed 1 time 
+-for loop
+-break:break statement to terminate a loop
+		in nested loops break terminates the enclod=sing loop to. Terminate the nested loop use label statement 
+-continue :-skip current iteration of a loop and move to next one .=
+-comma 
+
+5.Functions :
+-‘function’ keyword for declaration 
+-use camel case 
+-parameters vs arguments 
+Parameters -while declaring (placeholders for real info that will be passed in fun call )
+Arguments -value passed while calling a function within parenthesis  are called arguments (real values)
+-every unction in js implicitly return undefined unless explicitly specified .
+
+The arguments object
+ Arguments object behave like an array but it is not an instance of array type 
+Can use [] to access arguments (arguments[0]-gives first argument )
+
+Function hoisting -functions can be called before declaring 
+Function declaration and var defined variables are moved to the top of the code by JS ENGINE 
+-functions are first class citizens can be assigned to a variable 
+-can be passed in another function as an arguments(as they are values )
+-you can return a function from another functions 
+-functions -functions wo names (immediately invoked function exhcuition )
+-in js function arguments are always passed by values and not reference 
+If function does any changes in the value the changes are limited within the function and the original value is not disturbed . function arguments are local
+-recursive functions -function calls itself until it doesn’t 
+-default parameters function functionName(parameter=“value”)used when no argument I passed in function call 
+
+6.Objects and prototypes 
+-object is a key value pair 
+When function a a property of a object it becomes a method  .
+Use this keyword use other variables of the objects in the function 
+Shorthand of defining a object
+functionName : funtion()
+{
+//body
+ }
+
+-constructor function :-
+Constructor function is a regular functions  used to create multiple similar objects (same keys different values)
+-the first letter of function name should be a capital letter 
+-to create new instance of. The method use “new “ keyword 
+What new does?
+=>create a empty object and assign to this variable 
+Assign the values to keys 
+Return this value 
+-cannot use this keyword with the arrow functions 
+
+
+Prototype:
+In js objects can inherit properties from each other via prototype .every object has a prototype .
+Prototype itself is an object and has its own prototype 
+Every prototype has its own prototype which creates a prototype chain which ends when the prototype has null for its own prototype 
+
+The js has a Object function (not an object a function )then object function is a constructor of the object 
+The prototype of the object function refers to the object 
+While searching the js engine searches the target in the object if not fount then in its prototype this continues till the target is found or the prototype chain ends 
+ 
+Prototypal Inheritance :
+-inheritance Isi an object cause the properties of other methods wo repeating the code 
+-js does not use classic inheritance it uses prototypal inheritance -object inherits properties from another object via prototype linkage 
+
+This Keyword:
+-this refers to current object/function/method that is being executed 
+-this refers to global object in non strict environment and undefined in strict mode 
+-when called a method of an object this will refer to the method 
+-the arrow function do not have  their this .instead they js sets the lexically in the arrow functions .(do not create its own execution context but inherits the this from the outer function where the arrow functions are defined.)
+
+globalThis:
+-different environment have different names for global objects 
+Web Browsers	this
+Web Workers	self
+Node.js	global
+So if need to build an application with can be run on the different environment you would have to use different syntax
+So to standardize this ES2020 introduced the globalThis that is available across environments.
+
+
+Object Properties :
+1.data properties 
+-A data property contains a single location for a data value
+4 attributes:	•	[[Configurarable]] – determines whether a property can be redefined or removed via delete operator.
+*  [[Enumerable]] – indicates if a property can be returned in the for...in loop.
+*  [[Writable]] – specifies that the value of a property can be changed.
+*  [[Value]] – contains the actual value of a property.
+
+
+2.accessor properties :
+-confugarable
+-Enumerable
+-get set
+When data is read from accessory property the get function is automatically called and returns a value 
+When assigning a value the set method is automatically called 
+
+
+For…in loop
+-itrates over enumerable properties of an object and goes unto prototype chain 
+-avoid on array where order of index is important 
+
+Enumerable property 
+* A property is enumerable if it has the enumerable attribute set to true. The obj.propertyIsEnumerable() determines whether or not a property is enumerable.
+* A property created via a simple assignment or a property initializer is enumerable.
+
+
+Own property and inherited property 
+Object is collection of properties and has key value pairs 
+-own property -defined directly in the object 
+-inherited -received from prototype 
+-obj.hasOwnProperty() checks if the property is own or not .
+
+Factory function :
+Function that creates the objects are factory function 
+Object.create() creates an object using existing object as a prototype 
+
+Object destructing 
+New syntax in ES6 for assigning a property in object 
+let { property1: variable1, property2: variable2 } = object; 
+
+Setting default value 
+
+object destructuring assigns the properties of an object to variables with the same names by default.
+
+Classes
+-before ES6 the js did not have classes 
+-ES6 introduced classes 
+-syntax
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+    getName() {
+        return this.name;
+    }
+}
+
+-classes vs custom
+-the classes do not have hoisting property 
+-all code in classes automatically gets executes and cannot change the behaviour 
+
+Getters and setters:
+-use get and set keywords to invoke the property 
+-the get keyword binds an object to a method when the data is to be retrieved 
+-the set keyword binds to an object with method when the data has to be assign d
+
+-js classes are first class citizens they can be parsed assigned and returned 
+-the alternative way of defining js classes
+-the js classes can be declared without name
+-classes cane used to create singletons object 
+
+-computed properties allow you to use the value of expression as names of objects 
+
+
+Inheritance:
+-the ES6 allows you to use extends keyword for inheritance .
+-use super keyword to refer to refer to the parent class 
+super(arguments) will invoke the parent class construction
+
+
+Computed objects :
+Computed objects allow you to create object properties dynamically using [].
+Syntax :
+let propertyName = 'dynamicPropertyName';
+const obj = {
+    [propertyName] : value
+}
+
+* propertyName is a variable that stores the property name.
+* [propertyName] is a computed property name of the object literal obj . The property name is derived from the value of the propertyName variable.
+* value is the value of the computed property, which can be any valid JavaScript expression.
+Inheritance using extends and super :
+Shadowing methods :
+ES6 allows to have the parent class and the method to have the same name in that case when you call the object of the child class it will shadow the method n parent class 
+Js allows to inherit the built in tags like array map set queue etc 
+
+New keyword:
+New.target allows you determine if it is a function or s keyword
+In Arrow function new keyword belong to the surrounding
+ Static keyword makes the class /method bound to the class and not to the instance .can be called without initiazlisation of the object 
+To call the method className.staticMethodName() 
+or
+ this.constructor.staticMethodName() 
+
+Static property :properties are bound to the class and not the instance 
+this.constructor.staticPropertyName 
+or
+ className.staticPropertyName 
+
+Private field 
+-use # to make field private 
+Private fields are accessible only inside the class and not anywhere outside 
+Use in to check if the object has private field 
+
+Private methods can be called inside the class, not from outside of the class or in the subclasses.
+
+The instanceof operator returns true if a prototype f a constructor (constructor.prototype) appears in the prototype chain of an object.
+he instanceof operator uses the Symbol.hasInstance function to check the relationship. The Symbol.hasInstance() accepts an object and returns true if a type has that object as an instance
+
+Function type :
+In JavaScript, all function are objects. They are the instances of the Function type. Because functions are objects, they have properties and methods like other objects.
+Function has two properties lengthens prototype 
+Three methods :
+Call
+Apply
+Bind
+
+Call-The call() method returns the result of calling the functionName().
+Apply-similar to the call but takes arguments as array and not as sa individual 
+Bind-return sa new function when invoked and has this set to specific value 
+The bind() method allows an object to borrow a method from another object without making a copy of that method. This is known as function borrowing in JavaScript.
+
+//closure
+
+Returning multiple elements -can work if packs dmultiple values in an array or an object
+
+
+Arrow function :
+Similar to regular function different syntax 
+This and new keyword refers to the surrounding and not the current object value (lexical)
+New keyword in arrow function gives error 
+
+
+Promises :
+a promise is an object that encapsulates the result of an asynchronous operation.
+A promise object has a state that can be one of the following:
+-Pending
+-Fulfilled with a value
+-Rejected for a reason
+
+-then() method to schedule a callback to be executed when the promise is fulfilled, and catch() method to schedule a callback to be invoked when the promise is rejected.
+-Place the code that you want to execute in the finally() method whether the promise is fulfilled or rejected.
+
+Promis chaining :
+When you want to execute two or more asynchronous function and o/p of a function worsks as I/ of another this is called promos chaining 
+
+
+The Promise.all() method returns a single promise that resolves when all the input promises have been resolved
+
+
+The Promise.race() static method accepts a list of promises  as an iterable object and returns a new promise that fulfills or rejects as soon as there is one promise that fulfills or rejects, with the value or reason from that promise.
+The Promise.race(iterable) method returns a new promise that fulfills or rejects as soon as one of the promises in an iterable fulfills or rejects, with the value or error from that promise.
+any()-accepts a list of promises as an utterable object 
+If one of the promises in the iterable object is fulfilled, the Promise.any() returns a single promise that resolves to a value which is the result of the fulfilled promise
+
+
+s
